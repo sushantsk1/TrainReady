@@ -1,0 +1,7 @@
+{"messages":[{"role":"system","content":"Be concise."},{"role":"user","content":"What is the capital of France?"},{"role":"assistant","content":"Paris."}]}
+{"instruction":"Translate to French","input":"Good morning","output":"Bonjour"}
+{"prompt":"Explain supervised fine-tuning in one short sentence.","completion":"Supervised fine-tuning updates a pretrained language model on curated prompt-response pairs."}
+{"messages":[{"role":"system","content":"Be concise."},{"role":"user","content":"What is the capital of France?"},{"role":"assistant","content":"Paris."}]}
+{"prompt":"Explain supervised fine-tuning in one short sentence.","completion":"It adapts a causal model to follow instructions using labeled examples."}
+{"messages":[{"role":"user","content":"Name three primary colors in additive RGB and explain why screens use them."},{"role":"assistant","content":"Red, green, and blue are the additive primary colors because combining them in varying intensities produces a wide spectrum of visible light on electronic displays."}]}
+{"prompt":"Broken row with missing completion"}

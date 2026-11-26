@@ -1,0 +1,9 @@
+[audit]
+models = ["./tokenizer"]
+max_lengths = [512, 2048]
+loss_mode = "assistant"
+truncation = "right"
+allow_download = false
+near = false
+max_issues = 1000
+fail_on = "error"

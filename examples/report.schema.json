@@ -1,0 +1,1342 @@
+{
+  "$defs": {
+    "CheckCoverage": {
+      "description": "Coverage status per check family (§11).",
+      "properties": {
+        "schema": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Schema",
+          "type": "string"
+        },
+        "exact": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Exact",
+          "type": "string"
+        },
+        "leakage": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Leakage",
+          "type": "string"
+        },
+        "near": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Near",
+          "type": "string"
+        },
+        "model": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "targets": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Targets",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "exact",
+        "leakage",
+        "near",
+        "model",
+        "targets"
+      ],
+      "title": "CheckCoverage",
+      "type": "object"
+    },
+    "ComparisonCell": {
+      "description": "Aggregated tokenization and target retention metrics for one (split, model, length).",
+      "properties": {
+        "split": {
+          "enum": [
+            "train",
+            "eval"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "model_key": {
+          "title": "Model Key",
+          "type": "string"
+        },
+        "max_length": {
+          "title": "Max Length",
+          "type": "integer"
+        },
+        "loss_mode": {
+          "enum": [
+            "assistant",
+            "all"
+          ],
+          "title": "Loss Mode",
+          "type": "string"
+        },
+        "truncation": {
+          "enum": [
+            "right",
+            "left"
+          ],
+          "title": "Truncation",
+          "type": "string"
+        },
+        "coverage_tokenization": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Coverage Tokenization",
+          "type": "string"
+        },
+        "coverage_targets": {
+          "enum": [
+            "completed",
+            "not_requested",
+            "incomplete",
+            "not_applicable"
+          ],
+          "title": "Coverage Targets",
+          "type": "string"
+        },
+        "valid_rows": {
+          "title": "Valid Rows",
+          "type": "integer"
+        },
+        "tokenized_rows": {
+          "title": "Tokenized Rows",
+          "type": "integer"
+        },
+        "target_assessed_rows": {
+          "title": "Target Assessed Rows",
+          "type": "integer"
+        },
+        "unassessed_tokenization_rows": {
+          "title": "Unassessed Tokenization Rows",
+          "type": "integer"
+        },
+        "unassessed_target_rows": {
+          "title": "Unassessed Target Rows",
+          "type": "integer"
+        },
+        "assistant_mask_valid_rows": {
+          "title": "Assistant Mask Valid Rows",
+          "type": "integer"
+        },
+        "assistant_mask_unavailable_rows": {
+          "title": "Assistant Mask Unavailable Rows",
+          "type": "integer"
+        },
+        "full_tokens_sum": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Full Tokens Sum"
+        },
+        "retained_tokens_sum": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Tokens Sum"
+        },
+        "full_tokens_min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Full Tokens Min"
+        },
+        "full_tokens_max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Full Tokens Max"
+        },
+        "full_tokens_mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Full Tokens Mean"
+        },
+        "full_tokens_p50": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Full Tokens P50"
+        },
+        "full_tokens_p95": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Full Tokens P95"
+        },
+        "retained_tokens_min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Tokens Min"
+        },
+        "retained_tokens_max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Tokens Max"
+        },
+        "retained_tokens_mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Tokens Mean"
+        },
+        "retained_tokens_p50": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Tokens P50"
+        },
+        "retained_tokens_p95": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Tokens P95"
+        },
+        "truncated_rows": {
+          "title": "Truncated Rows",
+          "type": "integer"
+        },
+        "truncation_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Truncation Rate"
+        },
+        "rows_partially_lost_target": {
+          "title": "Rows Partially Lost Target",
+          "type": "integer"
+        },
+        "rows_fully_lost_target": {
+          "title": "Rows Fully Lost Target",
+          "type": "integer"
+        },
+        "original_label_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Label Tokens"
+        },
+        "retained_label_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Label Tokens"
+        },
+        "original_effective_targets": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Effective Targets"
+        },
+        "retained_effective_targets": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Retained Effective Targets"
+        },
+        "supervision_retained_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supervision Retained Ratio"
+        },
+        "rows_with_original_targets": {
+          "title": "Rows With Original Targets",
+          "type": "integer"
+        },
+        "rows_retaining_any_targets": {
+          "title": "Rows Retaining Any Targets",
+          "type": "integer"
+        },
+        "rows_retaining_all_targets": {
+          "title": "Rows Retaining All Targets",
+          "type": "integer"
+        },
+        "rows_retaining_any_targets_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rows Retaining Any Targets Ratio"
+        },
+        "rows_retaining_all_targets_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rows Retaining All Targets Ratio"
+        },
+        "tokenized_row_set_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tokenized Row Set Sha256"
+        },
+        "target_assessed_row_set_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Assessed Row Set Sha256"
+        }
+      },
+      "required": [
+        "split",
+        "model_key",
+        "max_length",
+        "loss_mode",
+        "truncation",
+        "coverage_tokenization",
+        "coverage_targets",
+        "valid_rows",
+        "tokenized_rows",
+        "target_assessed_rows",
+        "unassessed_tokenization_rows",
+        "unassessed_target_rows",
+        "assistant_mask_valid_rows",
+        "assistant_mask_unavailable_rows",
+        "full_tokens_sum",
+        "retained_tokens_sum",
+        "full_tokens_min",
+        "full_tokens_max",
+        "full_tokens_mean",
+        "full_tokens_p50",
+        "full_tokens_p95",
+        "retained_tokens_min",
+        "retained_tokens_max",
+        "retained_tokens_mean",
+        "retained_tokens_p50",
+        "retained_tokens_p95",
+        "truncated_rows",
+        "truncation_rate",
+        "rows_partially_lost_target",
+        "rows_fully_lost_target",
+        "original_label_tokens",
+        "retained_label_tokens",
+        "original_effective_targets",
+        "retained_effective_targets",
+        "supervision_retained_ratio",
+        "rows_with_original_targets",
+        "rows_retaining_any_targets",
+        "rows_retaining_all_targets",
+        "rows_retaining_any_targets_ratio",
+        "rows_retaining_all_targets_ratio",
+        "tokenized_row_set_sha256",
+        "target_assessed_row_set_sha256"
+      ],
+      "title": "ComparisonCell",
+      "type": "object"
+    },
+    "ContentCharStats": {
+      "description": "Valid content character-length summary across valid rows.",
+      "properties": {
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean"
+        }
+      },
+      "required": [
+        "total",
+        "min",
+        "max",
+        "mean"
+      ],
+      "title": "ContentCharStats",
+      "type": "object"
+    },
+    "Issue": {
+      "description": "Structured issue emitted by a preflight check (never contains raw text/paths/hashes).",
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_JSON",
+            "INVALID_RECORD",
+            "INVALID_ROLE_SEQUENCE",
+            "EMPTY_CONTENT",
+            "ROW_LIMIT_EXCEEDED",
+            "EMPTY_DATASET",
+            "NO_VALID_TRAIN_ROWS",
+            "NO_VALID_EVAL_ROWS",
+            "EXTRA_FIELDS_IGNORED",
+            "EXACT_DUPLICATE",
+            "REPEATED_PROMPT",
+            "EXACT_SPLIT_LEAKAGE",
+            "PROMPT_SPLIT_LEAKAGE",
+            "NEAR_DUPLICATE",
+            "NEAR_SPLIT_LEAKAGE",
+            "NEAR_LIMIT_REACHED",
+            "TEMPLATE_UNAVAILABLE",
+            "TEMPLATE_RENDER_FAILED",
+            "TEMPLATE_OUTPUT_LIMIT",
+            "TEMPLATE_PREFLIGHT_UNAVAILABLE",
+            "TOKENIZATION_LIMIT",
+            "MODEL_CONTEXT_EXCEEDED",
+            "ASSISTANT_MASK_UNAVAILABLE",
+            "EMPTY_NATIVE_TARGET",
+            "SEQUENCE_TRUNCATED",
+            "TARGET_TRUNCATED",
+            "EMPTY_TRAINING_TARGET"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING",
+            "INFO"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "related_row": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "model_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Key"
+        },
+        "max_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Length"
+        },
+        "detail": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Detail",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "check",
+        "detail"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "IssueSummary": {
+      "description": "Aggregated issue counts and bounded, severity-prioritized issue examples (§11).",
+      "properties": {
+        "by_severity": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "ERROR",
+              "WARNING",
+              "INFO"
+            ]
+          },
+          "title": "By Severity",
+          "type": "object"
+        },
+        "by_code": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Code",
+          "type": "object"
+        },
+        "examples": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "examples_omitted": {
+          "title": "Examples Omitted",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "by_severity",
+        "by_code",
+        "examples",
+        "examples_omitted"
+      ],
+      "title": "IssueSummary",
+      "type": "object"
+    },
+    "ModelMetadata": {
+      "description": "Sanitized metadata and capability flags for one requested tokenizer (§11).",
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "local",
+            "hub"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Id"
+        },
+        "requested_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Revision"
+        },
+        "resolved_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved Revision"
+        },
+        "transformers_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transformers Version"
+        },
+        "tokenizers_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokenizers Version"
+        },
+        "jinja2_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jinja2 Version"
+        },
+        "tokenizer_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokenizer Fingerprint"
+        },
+        "template_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Sha256"
+        },
+        "declared_max_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared Max Length"
+        },
+        "native_assistant_mask_supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Native Assistant Mask Supported"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Code"
+        }
+      },
+      "required": [
+        "key",
+        "source_kind",
+        "status"
+      ],
+      "title": "ModelMetadata",
+      "type": "object"
+    },
+    "NearSummary": {
+      "description": "Summary of optional MinHash/LSH near-duplicate and near-leakage analysis (§11).",
+      "properties": {
+        "eligible_unique_prompts": {
+          "title": "Eligible Unique Prompts",
+          "type": "integer"
+        },
+        "indexed_train_prompts": {
+          "title": "Indexed Train Prompts",
+          "type": "integer"
+        },
+        "assessed_unique_prompts": {
+          "title": "Assessed Unique Prompts",
+          "type": "integer"
+        },
+        "skipped_short": {
+          "title": "Skipped Short",
+          "type": "integer"
+        },
+        "skipped_limits": {
+          "title": "Skipped Limits",
+          "type": "integer"
+        },
+        "unassessed_eval_rows": {
+          "title": "Unassessed Eval Rows",
+          "type": "integer"
+        },
+        "candidate_queries_capped": {
+          "title": "Candidate Queries Capped",
+          "type": "integer"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "num_perm": {
+          "title": "Num Perm",
+          "type": "integer"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "approximate": {
+          "const": true,
+          "default": true,
+          "title": "Approximate",
+          "type": "boolean"
+        },
+        "near_duplicate_pairs": {
+          "default": 0,
+          "title": "Near Duplicate Pairs",
+          "type": "integer"
+        },
+        "near_leakage_pairs": {
+          "default": 0,
+          "title": "Near Leakage Pairs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "eligible_unique_prompts",
+        "indexed_train_prompts",
+        "assessed_unique_prompts",
+        "skipped_short",
+        "skipped_limits",
+        "unassessed_eval_rows",
+        "candidate_queries_capped",
+        "threshold",
+        "num_perm",
+        "seed"
+      ],
+      "title": "NearSummary",
+      "type": "object"
+    },
+    "Recommendation": {
+      "description": "Static actionable recommendation mapped from a triggered issue code.",
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_JSON",
+            "INVALID_RECORD",
+            "INVALID_ROLE_SEQUENCE",
+            "EMPTY_CONTENT",
+            "ROW_LIMIT_EXCEEDED",
+            "EMPTY_DATASET",
+            "NO_VALID_TRAIN_ROWS",
+            "NO_VALID_EVAL_ROWS",
+            "EXTRA_FIELDS_IGNORED",
+            "EXACT_DUPLICATE",
+            "REPEATED_PROMPT",
+            "EXACT_SPLIT_LEAKAGE",
+            "PROMPT_SPLIT_LEAKAGE",
+            "NEAR_DUPLICATE",
+            "NEAR_SPLIT_LEAKAGE",
+            "NEAR_LIMIT_REACHED",
+            "TEMPLATE_UNAVAILABLE",
+            "TEMPLATE_RENDER_FAILED",
+            "TEMPLATE_OUTPUT_LIMIT",
+            "TEMPLATE_PREFLIGHT_UNAVAILABLE",
+            "TOKENIZATION_LIMIT",
+            "MODEL_CONTEXT_EXCEEDED",
+            "ASSISTANT_MASK_UNAVAILABLE",
+            "EMPTY_NATIVE_TARGET",
+            "SEQUENCE_TRUNCATED",
+            "TARGET_TRUNCATED",
+            "EMPTY_TRAINING_TARGET"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    },
+    "ReportConfig": {
+      "description": "Sanitized configuration embedded in AuditReport (§11).",
+      "properties": {
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "loss_mode": {
+          "enum": [
+            "assistant",
+            "all"
+          ],
+          "title": "Loss Mode",
+          "type": "string"
+        },
+        "max_lengths": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Max Lengths",
+          "type": "array"
+        },
+        "truncation": {
+          "enum": [
+            "right",
+            "left"
+          ],
+          "title": "Truncation",
+          "type": "string"
+        },
+        "near": {
+          "title": "Near",
+          "type": "boolean"
+        },
+        "near_threshold": {
+          "title": "Near Threshold",
+          "type": "number"
+        },
+        "allow_download": {
+          "title": "Allow Download",
+          "type": "boolean"
+        },
+        "max_issues": {
+          "title": "Max Issues",
+          "type": "integer"
+        },
+        "fail_on": {
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "title": "Fail On",
+          "type": "string"
+        },
+        "packing": {
+          "const": false,
+          "default": false,
+          "title": "Packing",
+          "type": "boolean"
+        },
+        "padding": {
+          "const": false,
+          "default": false,
+          "title": "Padding",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "models",
+        "loss_mode",
+        "max_lengths",
+        "truncation",
+        "near",
+        "near_threshold",
+        "allow_download",
+        "max_issues",
+        "fail_on"
+      ],
+      "title": "ReportConfig",
+      "type": "object"
+    },
+    "RowRef": {
+      "description": "Stable logical reference to a dataset row.",
+      "properties": {
+        "split": {
+          "enum": [
+            "train",
+            "eval"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "row": {
+          "title": "Row",
+          "type": "integer"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        }
+      },
+      "required": [
+        "split",
+        "row"
+      ],
+      "title": "RowRef",
+      "type": "object"
+    },
+    "SplitStats": {
+      "description": "Aggregate statistics for a dataset split (§11).",
+      "properties": {
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "integer"
+        },
+        "invalid": {
+          "title": "Invalid",
+          "type": "integer"
+        },
+        "blank_lines": {
+          "title": "Blank Lines",
+          "type": "integer"
+        },
+        "source_formats": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Source Formats",
+          "type": "object"
+        },
+        "turns": {
+          "$ref": "#/$defs/TurnStats"
+        },
+        "content_chars": {
+          "$ref": "#/$defs/ContentCharStats"
+        },
+        "exact_duplicate_rows": {
+          "title": "Exact Duplicate Rows",
+          "type": "integer"
+        },
+        "repeated_prompt_rows": {
+          "title": "Repeated Prompt Rows",
+          "type": "integer"
+        },
+        "issue_rows_by_code": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Issue Rows By Code",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rows",
+        "valid",
+        "invalid",
+        "blank_lines",
+        "source_formats",
+        "turns",
+        "content_chars",
+        "exact_duplicate_rows",
+        "repeated_prompt_rows",
+        "issue_rows_by_code"
+      ],
+      "title": "SplitStats",
+      "type": "object"
+    },
+    "TurnStats": {
+      "description": "Conversation turn-count summary across valid rows.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "mean"
+      ],
+      "title": "TurnStats",
+      "type": "object"
+    }
+  },
+  "description": "Complete dataset preflight audit report (schema v1.0, §11).",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "trainready_version": {
+      "title": "Trainready Version",
+      "type": "string"
+    },
+    "profile": {
+      "const": "native-sft-v1",
+      "default": "native-sft-v1",
+      "title": "Profile",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "review",
+        "incomplete",
+        "not_ready"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "training_performed": {
+      "const": false,
+      "default": false,
+      "title": "Training Performed",
+      "type": "boolean"
+    },
+    "semantic_supervision_verified": {
+      "const": false,
+      "default": false,
+      "title": "Semantic Supervision Verified",
+      "type": "boolean"
+    },
+    "assistant_answer_preservation_verified": {
+      "const": false,
+      "default": false,
+      "title": "Assistant Answer Preservation Verified",
+      "type": "boolean"
+    },
+    "scope": {
+      "enum": [
+        "dataset_only",
+        "model_aware"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/ReportConfig"
+    },
+    "datasets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SplitStats"
+      },
+      "propertyNames": {
+        "enum": [
+          "train",
+          "eval"
+        ]
+      },
+      "title": "Datasets",
+      "type": "object"
+    },
+    "coverage": {
+      "$ref": "#/$defs/CheckCoverage"
+    },
+    "near_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NearSummary"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/ModelMetadata"
+      },
+      "title": "Models",
+      "type": "array"
+    },
+    "comparison": {
+      "items": {
+        "$ref": "#/$defs/ComparisonCell"
+      },
+      "title": "Comparison",
+      "type": "array"
+    },
+    "issues": {
+      "$ref": "#/$defs/IssueSummary"
+    },
+    "recommendations": {
+      "items": {
+        "$ref": "#/$defs/Recommendation"
+      },
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trainready_version",
+    "status",
+    "scope",
+    "config",
+    "datasets",
+    "coverage",
+    "near_summary",
+    "models",
+    "comparison",
+    "issues",
+    "recommendations",
+    "limitations"
+  ],
+  "title": "AuditReport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

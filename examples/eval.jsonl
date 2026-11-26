@@ -1,0 +1,3 @@
+{"messages":[{"role":"user","content":"What is the boiling point of water at 1 atm?"},{"role":"assistant","content":"100 degrees Celsius."}]}
+{"instruction":"Translate to French","input":"Good morning","output":"Bonjour"}
+{"prompt":"Explain supervised fine-tuning in one short sentence.","completion":"A training stage that teaches a language model desired responses."}
